@@ -65,6 +65,8 @@ Cloudflare assigns the Message-ID (Worker: `data.messageId`, REST: `result.messa
 
 ## Reply in a thread
 
+Reply from the alias the incoming message was addressed to: read its `To` (or the alias in its forwarded headers) and set the sender to that alias. The personal inbox address is for mail that was addressed to the inbox itself. Show the owner the full reply and send only after their yes.
+
 1. Find their reply in the inbox and read its raw headers (Gmail: Show original, or the API's RAW format). Take its `Message-ID` and its `References`.
 2. Send with:
    - `subject`: `Re: <original subject>` (keep the subject unchanged after `Re:`)
